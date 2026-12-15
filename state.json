@@ -42,7 +42,8 @@
   "420151942",
   "423516636",
   "423513402",
-  "425334289"
+  "425334289",
+  "484006055"
  ],
  "boosty": [
   "6319b9bb-13db-40bb-a7e0-10824f8b181a",
@@ -286,6 +287,13 @@
     "message_id": "1564595381747060831"
    },
    "complete": true
+  }
+ },
+ "lyla_gamma": {
+  "484006055": {
+   "url": "https://github.com/GenryTheFox0/Project-Gamma/releases/tag/v0.2.0",
+   "tag": "v0.2.0",
+   "messages": {}
   }
  }
 }
