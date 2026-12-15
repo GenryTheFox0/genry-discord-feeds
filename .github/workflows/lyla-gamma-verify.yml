@@ -30,6 +30,14 @@ jobs:
               try:
                   ch=request(api+cid,"channel metadata",headers=auth)
                   if ch.get("guild_id")!=GUILD: raise RuntimeError("Unexpected server")
+                  if lang!="main":
+                      lang_roles=json.loads(STATE.with_name("server.json").read_text(encoding="utf-8"))["lang_roles"]
+                      rules={str(row["id"]):row for row in ch.get("permission_overwrites",[]) if row.get("type")==0}
+                      def flag(role,field):
+                          return bool(int(rules.get(role,{}).get(field,0)) & (1<<10))
+                      print("CHANNEL", lang, "everyone_hidden="+str(flag(GUILD,"deny")),
+                            "language_can_view="+str(flag(lang_roles[lang],"allow")),
+                            "ru_explicit="+str(flag(lang_roles["ru"],"allow")))
                   msg=request(api+cid+"/messages/"+mid,"read announcement",headers=auth)
                   exact=(str(msg.get("channel_id"))==cid and str(msg.get("id"))==mid)
                   content=msg.get("content","").replace("\r\n","\n")

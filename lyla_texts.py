@@ -93,18 +93,22 @@ THANKS = ('💎 {who} теперь **{tier}**! Спасибо, что держи
           '💎 {who} is now **{tier}** — thank you for supporting Genry! Want the same? {boosty}')
 DOWNLOAD = {
     'en': '⬇️ **Where to download:**\n🕷️ Project 2099 (Spider-Man EOT PC): https://github.com/GenryTheFox0/Project-2099/releases\n'
+          '💚 Project GAMMA Beta 2 for Windows — https://github.com/GenryTheFox0/Project-Gamma/releases/tag/v0.2.0\n'
           '🥊 Project Iron 6 (Tekken 6 PC): https://github.com/GenryTheFox0/Project-Iron-6/releases\n'
           '🏕️ GenryBL: https://github.com/GenryTheFox0/GenryBL/releases\n'
           '💗 GenryDDLC and early builds: ' + BOOSTY + '\nYou need your own copy of the game — no ISO links here 🏴‍☠️🚫',
     'ru': '⬇️ **Где скачать:**\n🕷️ Project 2099 (Spider-Man EOT на ПК): https://github.com/GenryTheFox0/Project-2099/releases\n'
+          '💚 Project GAMMA Beta 2 для Windows — https://github.com/GenryTheFox0/Project-Gamma/releases/tag/v0.2.0\n'
           '🥊 Project Iron 6 (Tekken 6 на ПК): https://github.com/GenryTheFox0/Project-Iron-6/releases\n'
           '🏕️ GenryBL: https://github.com/GenryTheFox0/GenryBL/releases\n'
           '💗 GenryDDLC и ранние сборки: ' + BOOSTY + '\nНужна своя копия игры — ссылок на ISO тут нет 🏴‍☠️🚫',
     'es': '⬇️ **Dónde descargar:**\n🕷️ Project 2099: https://github.com/GenryTheFox0/Project-2099/releases\n'
+          '💚 Project GAMMA Beta 2 para Windows — https://github.com/GenryTheFox0/Project-Gamma/releases/tag/v0.2.0\n'
           '🥊 Project Iron 6: https://github.com/GenryTheFox0/Project-Iron-6/releases\n'
           '🏕️ GenryBL: https://github.com/GenryTheFox0/GenryBL/releases\n'
           '💗 GenryDDLC y versiones tempranas: ' + BOOSTY + '\nNecesitas tu propia copia del juego — aquí no hay ISO 🏴‍☠️🚫',
     'pt': '⬇️ **Onde baixar:**\n🕷️ Project 2099: https://github.com/GenryTheFox0/Project-2099/releases\n'
+          '💚 Project GAMMA Beta 2 para Windows — https://github.com/GenryTheFox0/Project-Gamma/releases/tag/v0.2.0\n'
           '🥊 Project Iron 6: https://github.com/GenryTheFox0/Project-Iron-6/releases\n'
           '🏕️ GenryBL: https://github.com/GenryTheFox0/GenryBL/releases\n'
           '💗 GenryDDLC e versões antecipadas: ' + BOOSTY + '\nVocê precisa da sua cópia do jogo — aqui não tem ISO 🏴‍☠️🚫',
