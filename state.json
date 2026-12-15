@@ -303,6 +303,11 @@
      "status": "sent",
      "channel": "1551646593806110760",
      "id": "1582533251380154578"
+    },
+    "zone_ru": {
+     "status": "pending",
+     "channel": "1551646634499117116",
+     "started_at": "2026-12-15T23:02:10.699025+00:00"
     }
    },
    "crossposted": true
