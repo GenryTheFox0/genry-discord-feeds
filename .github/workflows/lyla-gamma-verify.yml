@@ -1,0 +1,49 @@
+name: LYLA - verify Gamma language posts
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.repository == 'GenryTheFox0/genry-discord-feeds'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read back the five published messages
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: |
+          python3 -u - <<'PY'
+          import json,os,hashlib
+          from lyla_gamma import BOT,GUILD,EXPECTED_ZONES,RELEASES_CHANNEL,zone,card,STATE,request,RequestError
+          sent=json.loads(STATE.read_text(encoding="utf-8"))["lyla_gamma"]["484006055"]["messages"]
+          auth={"Authorization":"Bot "+os.environ["DISCORD_BOT_TOKEN"]}
+          api="https://discord.com/api/v10/channels/"
+          valid=0
+          for lang,cid in [("main",RELEASES_CHANNEL),*EXPECTED_ZONES.items()]:
+              slot=sent[lang if lang=="main" else "zone_"+lang]
+              mid=str(slot["id"])
+              if slot["channel"]!=cid or not mid.isdigit(): raise RuntimeError("Bad checkpoint")
+              try:
+                  ch=request(api+cid,"channel metadata",headers=auth)
+                  if ch.get("guild_id")!=GUILD: raise RuntimeError("Unexpected server")
+                  msg=request(api+cid+"/messages/"+mid,"read announcement",headers=auth)
+                  exact=(str(msg.get("channel_id"))==cid and str(msg.get("id"))==mid)
+                  content=msg.get("content","").replace("\r\n","\n")
+                  if lang=="main":
+                      ref=card()
+                      embed=(msg.get("embeds") or [{}])[0]
+                      exact=exact and content==ref["content"] and embed.get("description")==ref["embeds"][0]["description"]
+                  else:
+                      exact=exact and msg.get("author",{}).get("id")==BOT and content==zone(lang)
+                  print("VERIFIED",lang,mid,"exact="+str(exact),"length="+str(len(content)),"sha256="+hashlib.sha256(content.encode()).hexdigest()[:16])
+                  if exact:
+                      print("OPENING",lang,content.splitlines()[0])
+                      valid+=1
+              except RequestError as exc:
+                  print("READ_FAILED",lang,exc.status)
+          if valid!=5:raise RuntimeError("Matched only "+str(valid)+" messages")
+          PY
