@@ -308,6 +308,11 @@
      "status": "sent",
      "channel": "1551646634499117116",
      "id": "1582533264042885262"
+    },
+    "zone_es": {
+     "status": "pending",
+     "channel": "1551648662646562937",
+     "started_at": "2026-12-15T23:02:14.028971+00:00"
     }
    },
    "crossposted": true
