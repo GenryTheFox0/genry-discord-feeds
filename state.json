@@ -344,6 +344,11 @@
      "status": "sent",
      "channel": "1551646634499117116",
      "id": "1582539582019469402"
+    },
+    "zone_es": {
+     "status": "pending",
+     "channel": "1551648662646562937",
+     "started_at": "2026-12-15T23:27:20.361617+00:00"
     }
    },
    "mention_everyone": true
