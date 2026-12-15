@@ -341,9 +341,9 @@
      "id": "1582539568039596122"
     },
     "zone_ru": {
-     "status": "pending",
+     "status": "sent",
      "channel": "1551646634499117116",
-     "started_at": "2026-12-15T23:27:16.939652+00:00"
+     "id": "1582539582019469402"
     }
    },
    "mention_everyone": true
