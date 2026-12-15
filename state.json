@@ -356,7 +356,8 @@
      "id": "1582539610494472334"
     }
    },
-   "mention_everyone": true
+   "mention_everyone": true,
+   "complete": true
   }
  }
 }
