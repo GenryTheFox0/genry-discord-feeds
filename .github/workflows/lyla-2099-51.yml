@@ -1,0 +1,27 @@
+name: LYLA - Project 2099 Beta 5.1 RC2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: feeds
+  cancel-in-progress: false
+jobs:
+  announce:
+    if: github.ref == 'refs/heads/main' && github.repository == 'GenryTheFox0/genry-discord-feeds'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Configure checkpoint identity
+        run: |
+          git config user.name "genry-feeds"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Verify the release and announce it in the server's news channels
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WEBHOOK_RELEASES: ${{ secrets.WEBHOOK_RELEASES }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: python3 -u lyla_2099_51.py
