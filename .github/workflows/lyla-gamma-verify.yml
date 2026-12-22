@@ -19,7 +19,7 @@ jobs:
           python3 -u - <<'PY'
           import json,os,hashlib
           from lyla_gamma import BOT,GUILD,EXPECTED_ZONES,RELEASES_CHANNEL,zone,card,STATE,request,RequestError
-          sent=json.loads(STATE.read_text(encoding="utf-8"))["lyla_gamma"]["484006055"]["messages"]
+          sent=json.loads(STATE.read_text(encoding="utf-8"))["lyla_gamma"]["493431205"]["messages"]
           auth={"Authorization":"Bot "+os.environ["DISCORD_BOT_TOKEN"]}
           api="https://discord.com/api/v10/channels/"
           valid=0

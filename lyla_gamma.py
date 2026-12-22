@@ -7,48 +7,56 @@ from lyla_iron6_release import (BOT, GUILD, EXPECTED_ZONES, RELEASES_CHANNEL, ST
                                  Discord, RequestError, ensure_post, request)
 
 REPO = "GenryTheFox0/Project-Gamma"
-TAG = "v0.2.0"
+TAG = "v0.3.3"
 RELEASE = "https://github.com/" + REPO + "/releases/tag/" + TAG
-SETUP = "Project-Gamma-Beta-2-Setup.exe"
+SETUP = "Project-Gamma-Beta-3-Preview-Setup.exe"
 INSTALL = "https://github.com/" + REPO + "/releases/download/" + TAG + "/" + SETUP
 SPIDER = "https://github.com/GenryTheFox0/Project-2099"
 COPY = {
-    "ru": """💚 **На связи LYLA. Project GAMMA Beta 2 вышла!**
+    "ru": """💚 **На связи LYLA. Project GAMMA Beta 3 вышла!**
 
-В 2008-м Халк крушил Нью-Йорк. Теперь можно менять и сам город. В Gamma World уже можно выбрать объект на карте и перенести его, а в Gamma Studio — собрать свою подборку модов. Для первого эксперимента в установщике есть скин Эггмана от DeathCold.
+У игры теперь свой рантайм для Windows — никаких эмуляторных DLL, только твоя копия диска. Завод снова в порядке: сквозь отсветы огня видно бетон, а удары Халка снова оставляют зелёный след.
 
-На выбор — 1440p при 30 кадрах/с или тестовый режим 60 кадров/с с восстановлением до 1080p. Исправили сетку на огне и дыме, добавили русский текст и настройки ПК прямо в меню игры. Редактура перевода продолжается.
+Управление — мышью и клавиатурой. Курсор прячется во время игры и возвращается в «Настройках ПК». Выбирай 720p, 1080p или 1440p с лимитом 30 или 60 кадров/с — по умолчанию 1080p до 60. Текст английский или русский, озвучка оригинальная. Gamma Studio, Gamma World, мод-SDK и скин Эггмана от DeathCold — опции в установщике.
 
-Для игры нужна ваша копия Xbox 360 USA GameStop. Установите бету в новую папку. Если что-то пошло не так, напишите в канал ошибок, где это случилось, и укажите видеокарту и режим.
+**Перенос прогресса.** Установи Beta 3 в новую папку. Когда установщик скажет «Всё готово», нажми **«Перенести сохранение»** и выбери файл `HULK.SAV` из копии старой папки `Gamma\Saves`. Импорт работает только с пустым профилем.
 
-🕷️ **Project 2099 тоже на связи.** Готовим следующий релиз. Дату объявим отдельно.""",
-    "en": """💚 **LYLA here. Project GAMMA Beta 2 is live!**
+Нужна своя копия игры для Xbox 360 USA GameStop: ISO, XISO, ZIP или папка. Это публичная бета — проверены вступление и бои на заводе, полное прохождение пока нет. О багах пишите в канал ошибок: задание, видеокарта и режим.
 
-Back in 2008, Hulk got to smash New York. Now you can move pieces of the city yourself. Pick an object on the map in Gamma World, then manage your mods in Gamma Studio. Want a quick test? The installer includes an optional Eggman skin by DeathCold.
+🕷️ **Project 2099.** Обновление переносим на следующую неделю — кончилась квота GitHub. Зато на подходе апдейты наших портов для Android.""",
+    "en": """💚 **LYLA here. Project GAMMA Beta 3 is live!**
 
-Choose 1440p at 30 FPS or try the experimental 60 FPS profile with reconstructed 1080p. We fixed the grid on fire and smoke and added in-game PC settings and a Russian translation that's still being edited.
+The game now runs on its own Windows runtime — no emulator DLLs, just your own disc copy. The factory is back in balance: you can see the concrete through the glow of the fire, and Hulk's punches leave a green trail again.
 
-Bring your USA GameStop Xbox 360 copy and install into a fresh folder. If you hit a bug, please tell us the mission, GPU and graphics profile in the bug channel.
+Play with mouse and keyboard. The cursor stays out of gameplay and comes back in PC Settings. Pick 720p, 1080p or 1440p with a 30 or 60 FPS cap — the default is 1080p at up to 60. English or Russian text with the original voices. Gamma Studio, Gamma World, the mod SDK and DeathCold's Eggman skin are installer options.
 
-🕷️ **Project 2099 is on the way too.** We're preparing the next release. We'll share the date separately.""",
-    "es": """💚 **¡Aquí LYLA! Ya salió Project GAMMA Beta 2.**
+**Keep your progress.** Install Beta 3 into a new folder. When setup says **Ready to play**, choose **Import save** and pick `HULK.SAV` inside a backup of your old `Gamma\Saves` folder. Only an empty profile accepts an import.
 
-En 2008 Hulk podía destrozar Nueva York. Ahora puedes mover objetos de la ciudad con el editor experimental Gamma World y organizar tus mods en Gamma Studio. El instalador incluye el aspecto opcional de Eggman creado por DeathCold.
+You need your own Xbox 360 USA GameStop copy: ISO, XISO, ZIP or extracted folder. This is a public beta — the opening and factory combat are tested, a full playthrough is not. Bug reports: mission, GPU and settings in the bug channel.
 
-Elige 1440p a 30 FPS o prueba el modo experimental de 60 FPS con reconstrucción a 1080p. Corregimos la cuadrícula del fuego y el humo, e incorporamos los ajustes de PC al menú del juego. La traducción al ruso sigue en revisión.
+🕷️ **Project 2099.** The update moves to next week — our GitHub quota ran out. Android updates for our ports are on the way, though.""",
+    "es": """💚 **¡Aquí LYLA! Ya salió Project GAMMA Beta 3.**
 
-Necesitas tu copia de Xbox 360 de la edición USA GameStop. Instala la beta en una carpeta nueva. Si encuentras un error, indica la misión, la tarjeta gráfica y el perfil en el canal de errores.
+El juego ahora corre sobre su propio runtime para Windows, sin DLL de emulador: solo hace falta tu copia del disco. La fábrica volvió a su sitio: se ve el hormigón entre el resplandor del fuego y los golpes de Hulk dejan estela verde otra vez.
 
-🕷️ **También estamos preparando la próxima versión de Project 2099.** Anunciaremos la fecha por separado.""",
-    "pt": """💚 **Aqui é a LYLA! Project GAMMA Beta 2 já está disponível.**
+Juega con ratón y teclado. El cursor desaparece durante el juego y regresa en los ajustes de PC. Elige 720p, 1080p o 1440p con límite de 30 o 60 FPS; por defecto, 1080p hasta 60. Texto en inglés o ruso con las voces originales. Gamma Studio, Gamma World, el SDK de mods y el Eggman de DeathCold son opciones del instalador.
 
-Em 2008, o Hulk podia destruir Nova York. Agora dá para mover objetos da cidade no editor experimental Gamma World e organizar os mods no Gamma Studio. O instalador inclui a skin opcional do Eggman criada por DeathCold.
+**Conserva tu progreso.** Instala la Beta 3 en una carpeta nueva. Cuando el instalador diga **Listo para jugar**, elige **Importar partida** y selecciona `HULK.SAV` dentro de una copia de tu vieja carpeta `Gamma\Saves`. La importación solo funciona con un perfil vacío.
 
-Escolha 1440p a 30 FPS ou teste o modo experimental de 60 FPS com reconstrução para 1080p. Corrigimos a grade no fogo e na fumaça e colocamos as opções de PC no menu do jogo. A tradução para o russo ainda está em revisão.
+Necesitas tu copia de Xbox 360 USA GameStop: ISO, XISO, ZIP o carpeta extraída. Es una beta pública: probamos el inicio y los combates en la fábrica; una partida completa, aún no. Si ves un error, indica la misión, la GPU y el perfil en el canal de bugs.
 
-Use sua cópia de Xbox 360 da edição USA GameStop e instale a beta em uma pasta nova. Ao relatar um erro, indique a missão, a placa de vídeo e o perfil no canal de bugs.
+🕷️ **Project 2099.** La actualización pasa a la próxima semana: se agotó nuestra cuota de GitHub. Pero hay actualizaciones para Android en camino.""",
+    "pt": """💚 **Aqui é a LYLA! Project GAMMA Beta 3 chegou.**
 
-🕷️ **A próxima versão de Project 2099 também está em preparação.** Vamos anunciar a data separadamente.""",
+O jogo agora roda no próprio runtime para Windows, sem DLLs de emulador: basta a sua cópia do disco. A fábrica voltou ao equilíbrio: dá pra ver o concreto entre o brilho do fogo, e os socos do Hulk deixam rastro verde de novo.
+
+Jogue com mouse e teclado. O cursor some durante o jogo e volta nas configurações do PC. Escolha 720p, 1080p ou 1440p com limite de 30 ou 60 FPS — o padrão é 1080p até 60. Texto em inglês ou russo com as vozes originais. Gamma Studio, Gamma World, o SDK de mods e a skin do Eggman do DeathCold são opções do instalador.
+
+**Guarde seu progresso.** Instale a Beta 3 numa pasta nova. Quando o instalador disser **Pronto para jogar**, escolha **Importar save** e selecione `HULK.SAV` dentro de uma cópia da sua pasta antiga `Gamma\Saves`. A importação só funciona com um perfil vazio.
+
+Precisa da sua cópia de Xbox 360 USA GameStop: ISO, XISO, ZIP ou pasta extraída. É uma beta pública: testamos a abertura e os combates na fábrica; uma campanha completa, ainda não. Se achar um bug, indique a missão, a GPU e o perfil no canal de bugs.
+
+🕷️ **Project 2099.** A atualização vai pra próxima semana: nossa cota do GitHub acabou. Mas em breve chegam atualizações para Android.""",
 }
 
 def zone(lang):
@@ -56,15 +64,17 @@ def zone(lang):
 
 def card():
     return {"allowed_mentions":{"parse":[]}, "username":"LYLA 2099",
-            "content":"💚 **Project GAMMA Beta 2**  ·  Windows x64  ·  GenryTheFox",
-            "embeds":[{"title":"The Incredible Hulk (2008)  /  Beta 2", "url":RELEASE,
+            "content":"💚 **Project GAMMA Beta 3**  ·  Windows x64  ·  GenryTheFox",
+            "embeds":[{"title":"The Incredible Hulk (2008)  /  Beta 3", "url":RELEASE,
              "color":0xbafa38,
              "description":"**[Download setup / Скачать установщик](" + INSTALL + ")**\n"
-              "1440p · 30 FPS / 1080p upscale · 60 FPS (experimental)\n"
-              "Gamma Studio · Gamma World · Mod SDK · Eggman by DeathCold\n\n"
+              "720p · 1080p · 1440p · 30 or 60 FPS cap · default 1080p up to 60\n"
+              "Mouse + keyboard · English or Russian text · original voices · save import\n"
+              "Gamma Studio · Gamma World · Mod SDK · Eggman by DeathCold (optional)\n\n"
               "Requires your Xbox 360 USA GameStop copy. Install into a new folder.\n"
               "Нужна своя копия Xbox 360 USA GameStop. Выберите новую папку.\n\n"
-              "🕷️ [Project 2099](" + SPIDER + ") — next release in progress. Следующий релиз готовится.",
+              "🕷️ [Project 2099](" + SPIDER + ") — update postponed to next week (GitHub quota). Обновление — на следующей неделе.\n"
+              "🤖 Android updates are coming. Апдейты для Android — скоро.",
              "footer":{"text":"LYLA 2099 • Project GAMMA " + TAG}}]}
 
 def checkpoint(state):
@@ -72,7 +82,7 @@ def checkpoint(state):
     tmp.write_text(json.dumps(state,ensure_ascii=False,indent=1)+"\n",encoding="utf-8")
     os.replace(tmp,STATE)
     for command in (["git","add","--","state.json"],
-                    ["git","commit","--only","-m","feeds: record Gamma Beta 2 delivery","--","state.json"],
+                    ["git","commit","--only","-m","feeds: record Gamma Beta 3 delivery","--","state.json"],
                     ["git","push","origin","HEAD:main"]):
         if subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE).returncode:
             raise RuntimeError("Checkpoint failed during "+command[1])
